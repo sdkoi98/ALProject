@@ -1,0 +1,35 @@
+# Only the five AL exercises and their required dependencies belong in Git.
+/*
+!/.gitignore
+!/README.md
+!/app.json
+!/src/
+!/tests/
+!/postman/
+/tests/*
+!/tests/bai4-api.ps1
+!/tests/Bài 4 - Business Central Sandbox/
+/postman/*
+!/postman/collections/
+!/postman/specs/
+/src/codeunit/Cod52801.CustomerCreditLimitMgt.al
+/src/enumext/Enum-Ext52800.YSKHVINHTKItemType.al
+/src/page/Pag52808.ProductInventoryList.al
+/src/page/Pag52809.CustomerNotesLines.al
+/src/page/Pag52812.CustomerNotesCard.al
+/src/page/Pag52816.UpdateProductInventory.al
+/src/page/Pag52817.CustomerOverviewList.al
+/src/pageext/Pag-Ext52800.YSKHVINHTKCustomerCard.al
+/src/pageext/Pag-Ext52801.YSKHVINHTKCustomerList.al
+/src/pageext/Pag-Ext52804.ItemInventoryHistory.al
+/src/pageext/Pag-Ext52805.ItemQuantityCheck.al
+/src/pageext/Pag-Ext52806.YSKHCustomerNotesSamples.al
+/src/pageext/Pag-Ext52810.CustomerCardExtension.al
+/src/pageext/Pag52807.CustomerFeedbackList.al
+/src/permissionset/Perm52811.YSKHCustomerFeedback.al
+/src/table/Tab52803.CustomerFeedback.al
+/src/table/Tab52804.ProductInventory.al
+/src/table/Tab52805.CustomerNotes.al
+/src/table/Tab52806.CustomerOverview.al
+/src/tableext/Tab-Ext52800.YSKHVINHTKCustomer.al
+/src/tableext/Tab-Ext52802.CustomerExtension.al
