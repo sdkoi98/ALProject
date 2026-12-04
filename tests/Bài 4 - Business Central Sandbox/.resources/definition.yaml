@@ -1,0 +1,17 @@
+$kind: collection
+description: Run in Sandbox_YSKH_DEV and company TEST. Set accessToken in your local Postman environment. The collection creates and deletes only an item it creates for the delete test. One sample order and its item remain for verification.
+variables:
+  tenantId: 56f04d0e-182c-4aa2-b886-d86665be8525
+  customerNumber: C000001
+  companyId: ""
+  runId: ""
+  temporaryItemId: ""
+  itemEtag: ""
+  orderNumber: ""
+  orderItemNumber: ""
+auth:
+  - id: 24220a3a-14fb-49b0-bcac-db6e9a22ec1e
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{accessToken}}"

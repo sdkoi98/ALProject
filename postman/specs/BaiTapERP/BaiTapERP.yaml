@@ -1,0 +1,218 @@
+openapi: 3.0.0
+info:
+  title: BaiTapERP
+  version: 1.0.0
+  description: Run in Sandbox_YSKH_DEV and company TEST. Set accessToken in your local Postman environment. The collection creates and deletes only an item it creates for the delete test. One sample order and its item remain for verification.
+servers:
+  - url: 'https://api.businesscentral.dynamics.com'
+paths:
+  '/v2.0/{tenantId}/Sandbox_YSKH_DEV/api/v2.0/companies':
+    get:
+      summary: 01 - Find company TEST
+      parameters:
+        - name: $filter
+          in: query
+          schema:
+            type: string
+          example: "name eq 'TEST'"
+      responses:
+        '200':
+          description: Matching Business Central companies in the value array.
+    parameters:
+      - name: tenantId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 56f04d0e-182c-4aa2-b886-d86665be8525
+  '/v2.0/{tenantId}/Sandbox_YSKH_DEV/api/yskh/training/v1.0/companies({companyId})/items':
+    get:
+      summary: 02 - List items
+      parameters:
+        - name: $top
+          in: query
+          schema:
+            type: integer
+          example: 5
+      responses:
+        '200':
+          description: Items in the value array.
+        '401':
+          description: A valid Business Central access token is required.
+    parameters:
+      - name: tenantId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 56f04d0e-182c-4aa2-b886-d86665be8525
+      - name: companyId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: ''
+    post:
+      summary: 03 - Create temporary item
+      responses:
+        '201':
+          description: Temporary item created.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                unitPrice:
+                  type: integer
+                vatPercent:
+                  type: integer
+            example:
+              name: 'BT4 temporary '
+              unitPrice: 40
+              vatPercent: 6
+  '/v2.0/{tenantId}/Sandbox_YSKH_DEV/api/yskh/training/v1.0/companies({companyId})/items({temporaryItemId})':
+    patch:
+      summary: 04 - Update temporary item
+      parameters:
+        - name: If-Match
+          in: header
+          required: true
+          description: Paste the current @odata.etag value from the GET response for this same item. The local Swagger UI accepts the raw header value or the quoted JSON string.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Updated item.
+        '400':
+          description: The request is invalid, for example when the If-Match header is missing or malformed.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                unitPrice:
+                  type: integer
+            example:
+              unitPrice: 45
+    parameters:
+      - name: tenantId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 56f04d0e-182c-4aa2-b886-d86665be8525
+      - name: companyId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: ''
+      - name: temporaryItemId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: ''
+    get:
+      summary: 05 - Verify update and get latest ETag
+      description: Run this request before PATCH to get the current @odata.etag. Run it again after PATCH to verify the update.
+      responses:
+        '200':
+          description: Item with its current ETag.
+    delete:
+      summary: 06 - Delete temporary item
+      responses:
+        '204':
+          description: Item deleted.
+  '/v2.0/{tenantId}/Sandbox_YSKH_DEV/api/yskh/training/v1.0/companies({companyId})/salesOrders':
+    post:
+      summary: 08 - Create sales order
+      responses:
+        '201':
+          description: Sales order created.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                number:
+                  type: string
+                customerNumber:
+                  type: string
+            example:
+              number: ''
+              customerNumber: C000001
+    parameters:
+      - name: tenantId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 56f04d0e-182c-4aa2-b886-d86665be8525
+      - name: companyId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: ''
+    get:
+      summary: 10 - List sales orders
+      parameters:
+        - name: $top
+          in: query
+          schema:
+            type: integer
+          example: 5
+      responses:
+        '200':
+          description: Sales orders in the value array.
+  '/v2.0/{tenantId}/Sandbox_YSKH_DEV/api/yskh/training/v1.0/companies({companyId})/salesOrderLines':
+    post:
+      summary: 09 - Add sales order line
+      responses:
+        '201':
+          description: Sales order line created.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                orderNumber:
+                  type: string
+                lineNumber:
+                  type: integer
+                itemNumber:
+                  type: string
+                quantity:
+                  type: integer
+            example:
+              orderNumber: ''
+              lineNumber: 10000
+              itemNumber: ''
+              quantity: 2
+    parameters:
+      - name: tenantId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 56f04d0e-182c-4aa2-b886-d86665be8525
+      - name: companyId
+        in: path
+        required: true
+        schema:
+          type: string
+        example: ''
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+security:
+  - BearerAuth: []

@@ -1,0 +1,20 @@
+$kind: http-request
+url: https://api.businesscentral.dynamics.com/v2.0/{{tenantId}}/Sandbox_YSKH_DEV/api/yskh/training/v1.0/companies({{companyId}})/items({{temporaryItemId}})
+method: PATCH
+headers:
+  Content-Type: application/json
+  If-Match: "{{itemEtag}}"
+body:
+  type: json
+  content: |-
+    {
+      "unitPrice": 45
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const success = [200,204].includes(pm.response.code);
+      pm.test('Expected HTTP status', () => pm.expect(success).to.equal(true));
+      if (!success) { pm.execution.setNextRequest(null); }
+    language: text/javascript
+order: 4000

@@ -1,0 +1,22 @@
+$kind: http-request
+url: https://api.businesscentral.dynamics.com/v2.0/{{tenantId}}/Sandbox_YSKH_DEV/api/v2.0/companies?$filter=name%20eq%20%27TEST%27
+method: GET
+queryParams:
+  $filter: name%20eq%20%27TEST%27
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.unset('companyId');
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const success = [200].includes(pm.response.code);
+      pm.test('Expected HTTP status', () => pm.expect(success).to.equal(true));
+      if (!success) { pm.execution.setNextRequest(null); }
+      if (success) {
+          const companies = pm.response.json().value;
+          const company = companies.find(row => row.name === 'TEST' && row.id);
+          pm.test('Company TEST was found', () => pm.expect(company).to.exist);
+          if (company) { pm.collectionVariables.set('companyId', company.id); } else { pm.execution.setNextRequest(null); }
+      }
+    language: text/javascript
+order: 1000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: https://api.businesscentral.dynamics.com/v2.0/{{tenantId}}/Sandbox_YSKH_DEV/api/yskh/training/v1.0/companies({{companyId}})/salesOrders?$top=5
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      const success = [200].includes(pm.response.code);
+      pm.test('Expected HTTP status', () => pm.expect(success).to.equal(true));
+      if (!success) { pm.execution.setNextRequest(null); }
+    language: text/javascript
+order: 10000

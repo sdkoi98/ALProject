@@ -1,0 +1,35 @@
+$kind: http-request
+url: https://api.businesscentral.dynamics.com/v2.0/{{tenantId}}/Sandbox_YSKH_DEV/api/yskh/training/v1.0/companies({{companyId}})/items
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "BT4 temporary {{runId}}",
+      "unitPrice": 40,
+      "vatPercent": 6
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.collectionVariables.unset('temporaryItemId');
+      pm.collectionVariables.unset('itemEtag');
+      const suffix = pm.variables.replaceIn('{{$guid}}').replace(/-/g, '').slice(0, 12).toUpperCase();
+      pm.collectionVariables.set('runId', suffix);
+      pm.collectionVariables.set('orderNumber', 'BT4-' + suffix);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      const success = [201].includes(pm.response.code);
+      pm.test('Expected HTTP status', () => pm.expect(success).to.equal(true));
+      if (!success) { pm.execution.setNextRequest(null); }
+      if (success) {
+          const item = pm.response.json();
+          pm.test('Created item has a number', () => pm.expect(item.number).to.be.ok);
+          pm.collectionVariables.set('temporaryItemId', item.id);
+          pm.collectionVariables.set('itemEtag', item['@odata.etag']);
+      }
+    language: text/javascript
+order: 3000

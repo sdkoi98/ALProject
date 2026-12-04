@@ -1,0 +1,15 @@
+$kind: http-request
+url: https://api.businesscentral.dynamics.com/v2.0/{{tenantId}}/Sandbox_YSKH_DEV/api/yskh/training/v1.0/companies({{companyId}})/items({{temporaryItemId}})
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      const success = [204].includes(pm.response.code);
+      pm.test('Expected HTTP status', () => pm.expect(success).to.equal(true));
+      if (!success) { pm.execution.setNextRequest(null); }
+      if (success) {
+          pm.collectionVariables.unset('temporaryItemId');
+          pm.collectionVariables.unset('itemEtag');
+      }
+    language: text/javascript
+order: 6000
